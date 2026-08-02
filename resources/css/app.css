@@ -1,0 +1,39 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    body {
+        @apply bg-paper text-true-black font-sans antialiased;
+    }
+    
+    table, th, td {
+        @apply border-black border-[1px] font-mono;
+    }
+
+    input, textarea, select {
+        @apply border-black border-[1px] rounded-none focus:ring-0 focus:border-black shadow-none;
+    }
+
+    button {
+        @apply border-black border-[1px] rounded-none shadow-harsh hover:shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] hover:translate-x-[2px] hover:translate-y-[2px] transition-all font-bold;
+    }
+}
+
+/* Brutalist Scrollbar */
+.brutalist-scrollbar::-webkit-scrollbar {
+    width: 14px;
+}
+.brutalist-scrollbar::-webkit-scrollbar-track {
+    background: #EAEAEA;
+    border-left: 2px solid #000;
+}
+.brutalist-scrollbar::-webkit-scrollbar-thumb {
+    background: #000;
+    border-left: 2px solid #000;
+    border-top: 2px solid #000;
+    border-bottom: 2px solid #000;
+}
+.brutalist-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: #CCFF00; /* acid-green hover */
+}
