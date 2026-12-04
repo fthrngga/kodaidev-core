@@ -12,7 +12,11 @@ return new class extends Migration
      */
     public function up(): void
     {
-        // 1. Create the notify function
+        if (DB::getDriverName() !== 'pgsql') {
+            return;
+        }
+
+        // 1. Create the notify function (PostgreSQL only)
         DB::unprepared("
             CREATE OR REPLACE FUNCTION notify_project_update() RETURNS trigger AS $$
             BEGIN
@@ -45,6 +49,10 @@ return new class extends Migration
      */
     public function down(): void
     {
+        if (DB::getDriverName() !== 'pgsql') {
+            return;
+        }
+
         DB::unprepared("DROP TRIGGER IF EXISTS trg_tasks_update ON tasks;");
         DB::unprepared("DROP TRIGGER IF EXISTS trg_comments_update ON project_comments;");
         DB::unprepared("DROP FUNCTION IF EXISTS notify_project_update();");
